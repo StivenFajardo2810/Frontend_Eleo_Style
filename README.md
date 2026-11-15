@@ -1,79 +1,68 @@
-# 🧵 Frontend Eleo Style — Atelier de Confección & Sastrería
+# 🪡 Frontend — Eleo Style (Atelier & Sastrería)
 
-Aplicación web cliente desarrollada en **React 19 + TypeScript + Vite + Tailwind CSS** para la gestión integral del taller de confección y alta costura **Eleo Style**.
-
----
-
-## 🚀 Características Implementadas
-
-1. **Autenticación & Seguridad JWT:**
-   - Inicio de sesión con tokens Bearer JWT y guardias de ruta (`ROLE_ADMIN` vs `ROLE_OPERARIO`).
-   - Interceptores HTTP automáticos con Axios y redirección inmediata en `401 Unauthorized`.
-   - Monitor en tiempo real de salud de la API (`/health`).
-
-2. **Dashboard Ejecutivo:**
-   - KPIs de producción: Pedidos en proceso, listos, totales del mes, clientes e ingresos mensuales en COP.
-   - Alertas visuales destacadas para pedidos atrasados y pedidos próximos a vencer (< 7 días).
-   - Métricas y barras de distribución porcentual por categoría de prendas.
-
-3. **Gestión de Pedidos & Máquina de Estados:**
-   - Búsqueda multicriterio avanzada, filtros por estado, categoría, rango de fechas y paginación.
-   - **Wizard de Creación de Pedido:**
-     - Selectores dependientes: selección de categoría carga al instante los modelos/tipos de prendas.
-     - Registro rápido de nuevo cliente sin perder el formulario.
-     - Formulario dinámico de medidas corporales con plantillas rápidas (*Sastrería Masculina* y *Vestido de Gala*).
-   - **Expediente de Pedido:**
-     - Trazabilidad y máquina de estados interactiva (`EN_PROCESO` ➔ `LISTO_PARA_ENTREGAR` ➔ `ENTREGADO`) con modal de notas de auditoría.
-     - Edición en caliente de medidas corporales.
-     - Timeline de auditoría inmutable con registro de usuario y fecha.
-
-4. **Directorio de Clientes:**
-   - Listado con búsqueda reactiva por nombre, teléfono o email.
-   - Modal de alta y edición con validación de campos.
-   - Modal de expediente de cliente con listado de todos sus pedidos históricos y acceso directo.
-
-5. **Catálogo & Modelos:**
-   - Gestión con sistema de pestañas para **Categorías** y **Tipos de Prenda**.
-   - Borrado lógico con advertencia de cascada para categorías.
-
-6. **Administración de Usuarios (Solo Admin):**
-   - Listado de usuarios, asignación de roles (`ROLE_ADMIN` / `ROLE_OPERARIO`), toggle de estado activo/inactivo y reseteo de contraseñas.
+Aplicación web de gestión de alta costura, confección a medida y trazabilidad de pedidos desarrollada en **React 19**, **TypeScript** y **Vite**, estilizada con **Tailwind CSS**.
 
 ---
 
-## 🛠️ Stack Tecnológico
+## ⚡ Tecnologías
 
-- **Framework:** React 19
-- **Lenguaje:** TypeScript 5.7+
-- **Bundler:** Vite 6
-- **Estilos:** Tailwind CSS con tokens de alta costura (*Obsidian, Gold, Emerald, Charcoal*)
-- **Iconos:** Lucide React
-- **Cliente HTTP:** Axios
-- **Enrutamiento:** React Router v7
+- **Librería UI:** React 19 + TypeScript
+- **Empaquetador & Dev Server:** Vite 6
+- **Enrutador:** React Router DOM v7
+- **Estilos:** Tailwind CSS 3.4 (con paleta exclusiva Dark & Gold)
+- **Gráficas:** Recharts 2.15
+- **Iconografía:** Lucide React
+- **Cliente HTTP:** Axios 1.7 (con interceptores JWT y gestión de errores)
 
 ---
 
-## 💻 Ejecución Local
+## 🚀 Inicio Rápido
 
-### 1. Instalar dependencias
-```bash
+### 1. Requisitos Previos
+- [Node.js](https://nodejs.org/) v18 o superior.
+- [Backend Eleo Style](https://github.com/StivenFajardo2810/Backend_Eleo_Style) corriendo en `http://localhost:8080`.
+
+### 2. Instalación de Dependencias
+```powershell
 npm install
 ```
 
-### 2. Iniciar servidor de desarrollo
-```bash
+*(En Windows, si existe algún conflicto de binarios de Rollup):*
+```powershell
+npm install @rollup/rollup-win32-x64-msvc -D
+```
+
+### 3. Iniciar Servidor de Desarrollo
+```powershell
 npm run dev
 ```
-La aplicación iniciará en `http://localhost:5173`. El proxy interno de Vite redirigirá las peticiones `/api` y `/health` a `http://localhost:8080`.
 
-### 3. Compilar para producción
-```bash
+La aplicación abrirá por defecto en: [http://localhost:5173](http://localhost:5173).
+
+### 4. Compilación para Producción
+```powershell
 npm run build
 ```
 
 ---
 
-## 🔑 Credenciales por Defecto (Seed Backend)
-- **Email:** `admin@eleostyle.com`
-- **Contraseña:** `Admin123*`
-- **Rol:** `ROLE_ADMIN`
+## 🔑 Credenciales de Acceso
+
+Puedes ingresar utilizando cualquiera de los usuarios iniciales provistos por el backend:
+
+- **Administrador General:**
+  - **Email:** `admin@eleostyle.com`
+  - **Contraseña:** `Admin123*`
+  - *(Acceso completo a pedidos, clientes, catálogo y gestión de usuarios).*
+
+- **Operario de Taller:**
+  - **Email:** `operario@eleostyle.com`
+  - **Contraseña:** `Operario123*`
+  - *(Acceso a la gestión operativa de pedidos, medidas y cambios de estado).*
+
+---
+
+## 📁 Documentación de Soporte
+
+- Consulta [FRONTEND_INDEX.md](file:///c:/Users/stive/OneDrive/Documentos/GitHub/Frontend_Eleo_Style/FRONTEND_INDEX.md) para ver la arquitectura completa de carpetas, componentes, hooks y servicios.
+- Consulta [DICCIONARIO_DOCUMENTACION.md](file:///c:/Users/stive/OneDrive/Documentos/GitHub/Frontend_Eleo_Style/DICCIONARIO_DOCUMENTACION.md) para el glosario de vistas, diseño y flujos de autenticación.
