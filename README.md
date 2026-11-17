@@ -1,68 +1,63 @@
-# 🪡 Frontend — Eleo Style (Atelier & Sastrería)
+# Eleo Style — Panel Web de Atelier & Sastrería de Alta Costura
 
-Aplicación web de gestión de alta costura, confección a medida y trazabilidad de pedidos desarrollada en **React 19**, **TypeScript** y **Vite**, estilizada con **Tailwind CSS**.
+Panel de control para administración de clientes, fichas de patronaje y ciclo de vida de órdenes de confección.
 
----
-
-## ⚡ Tecnologías
-
-- **Librería UI:** React 19 + TypeScript
-- **Empaquetador & Dev Server:** Vite 6
-- **Enrutador:** React Router DOM v7
-- **Estilos:** Tailwind CSS 3.4 (con paleta exclusiva Dark & Gold)
-- **Gráficas:** Recharts 2.15
-- **Iconografía:** Lucide React
-- **Cliente HTTP:** Axios 1.7 (con interceptores JWT y gestión de errores)
+Pensado para modistas, sastres y gestores de taller que necesitan ver en un solo vistazo qué prendas están en confección, cuáles están listas para entrega y cuáles están próximas a vencer, evitando pérdidas de medidas y retrasos en entregas.
 
 ---
 
-## 🚀 Inicio Rápido
+## Cómo correrlo
 
-### 1. Requisitos Previos
-- [Node.js](https://nodejs.org/) v18 o superior.
-- [Backend Eleo Style](https://github.com/StivenFajardo2810/Backend_Eleo_Style) corriendo en `http://localhost:8080`.
+```bash
+# 1. Clonar el repositorio
+git clone https://github.com/StivenFajardo2810/Frontend_Eleo_Style.git && cd Frontend_Eleo_Style
 
-### 2. Instalación de Dependencias
-```powershell
+# 2. Instalar dependencias
 npm install
-```
 
-*(En Windows, si existe algún conflicto de binarios de Rollup):*
-```powershell
-npm install @rollup/rollup-win32-x64-msvc -D
-```
-
-### 3. Iniciar Servidor de Desarrollo
-```powershell
+# 3. Iniciar el entorno de desarrollo
 npm run dev
 ```
 
-La aplicación abrirá por defecto en: [http://localhost:5173](http://localhost:5173).
+- **Aplicación lista en:** `http://localhost:5173`
+- **Backend requerido en:** `http://localhost:8080` ([Repositorio del Backend](https://github.com/StivenFajardo2810/Backend_Eleo_Style))
+- **Credenciales para ingresar:**  
+  - Administrador: `admin@eleostyle.com` / `Admin123*`  
+  - Operario de Taller: `operario@eleostyle.com` / `Operario123*`
 
-### 4. Compilación para Producción
-```powershell
-npm run build
+---
+
+## Vista previa de la interfaz
+
+```text
+┌────────────────────────────────────────────────────────────────────────┐
+│  ELEO STYLE — ATELIER & SASTRERÍA                     [API Online]     │
+│                                                                        │
+│  [Dashboard]          GESTIÓN DE PEDIDOS              [+ Nuevo Pedido] │
+│  [Pedidos] ➔          [ Buscar... ] [ Todos los estados ▼ ] [ Limpiar ] │
+│  [Clientes]           ------------------------------------------------ │
+│  [Catálogo]           PED-0001  María Gómez   Vestido Gala  $450.000   │
+│  [Usuarios]           PED-0002  Carlos Pérez  Traje Formal  $580.000   │
+└────────────────────────────────────────────────────────────────────────┘
 ```
 
----
-
-## 🔑 Credenciales de Acceso
-
-Puedes ingresar utilizando cualquiera de los usuarios iniciales provistos por el backend:
-
-- **Administrador General:**
-  - **Email:** `admin@eleostyle.com`
-  - **Contraseña:** `Admin123*`
-  - *(Acceso completo a pedidos, clientes, catálogo y gestión de usuarios).*
-
-- **Operario de Taller:**
-  - **Email:** `operario@eleostyle.com`
-  - **Contraseña:** `Operario123*`
-  - *(Acceso a la gestión operativa de pedidos, medidas y cambios de estado).*
+- **Dashboard:** Tarjetas de KPI, gráficas de pedidos por categoría y alertas de entrega.
+- **Gestión de Pedidos:** Tabla paginada con filtros por estado, fechas, cliente y buscador en tiempo real.
+- **Expediente del Pedido:** Ficha técnica con cliente, desglose de medidas corporales (`cm`/`in`) y trazabilidad cronológica de estados.
+- **Asistente de Pedidos:** Formulario guiado por pasos para registrar cliente, tipo de prenda y medidas asociadas.
 
 ---
 
-## 📁 Documentación de Soporte
+## Decisiones técnicas y arquitectura
 
-- Consulta [FRONTEND_INDEX.md](file:///c:/Users/stive/OneDrive/Documentos/GitHub/Frontend_Eleo_Style/FRONTEND_INDEX.md) para ver la arquitectura completa de carpetas, componentes, hooks y servicios.
-- Consulta [DICCIONARIO_DOCUMENTACION.md](file:///c:/Users/stive/OneDrive/Documentos/GitHub/Frontend_Eleo_Style/DICCIONARIO_DOCUMENTACION.md) para el glosario de vistas, diseño y flujos de autenticación.
+- **React 19 + TypeScript + Vite 6:** Vite ofrece arranque y recarga en caliente instantáneos (<300ms) frente a bundlers tradicionales. TypeScript garantiza tipado estricto en los DTOs compartidos con el backend, evitando errores de propiedades indefinidas en tiempo de ejecución.
+- **Tailwind CSS con estética Dark & Gold (Glassmorphism):** Un atelier de sastrería requiere transmitir sobriedad y elegancia artesanal. Se evitaron librerías de componentes prediseñados pesadas (como MUI o Bootstrap); en su lugar se crearon componentes atómicos limpios y reutilizables (`Card`, `Button`, `Modal`, `Input`).
+- **Axios con Interceptors centralizados:** En lugar de `fetch` disperso, se configuró una instancia central (`api.client.ts`) que adjunta automáticamente el token Bearer JWT en cada solicitud y maneja el cierre de sesión si el token expira (401).
+- **Recharts para métricas visuales:** Librería basada en SVG declarativo que permite renderizar la distribución de prendas y categorías sin penalizar el rendimiento ni el peso del paquete.
+- **Enrutamiento Protegido (React Router DOM v7):** Control de acceso por roles (`ProtectedRoute`), restringiendo vistas administrativas como la gestión de usuarios exclusivamente a `ROLE_ADMIN`.
+
+---
+
+## Contexto del proyecto
+
+Desarrollado como interfaz visual interactiva dentro de la solución de taller textil Eleo Style, complementando el backend de Spring Boot con una experiencia de usuario ágil y sin fricciones.
