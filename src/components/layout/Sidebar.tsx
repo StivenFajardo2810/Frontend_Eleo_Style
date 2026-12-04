@@ -8,6 +8,7 @@ import {
   ShieldAlert,
   LogOut,
   Sparkles,
+  Search,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -45,6 +46,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onCloseMobile }) => {
       adminOnly: false,
     },
     {
+      to: '/seguimiento',
+      label: 'Portal Seguimiento',
+      icon: Search,
+      adminOnly: false,
+    },
+    {
       to: '/usuarios',
       label: 'Usuarios & Accesos',
       icon: ShieldAlert,
@@ -64,9 +71,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onCloseMobile }) => {
 
       {/* Sidebar Aside */}
       <aside
-        className={`fixed top-0 left-0 z-40 h-screen w-72 flex flex-col bg-slate-950 border-r border-slate-800/80 transition-transform duration-300 ease-in-out md:translate-x-0 ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed top-0 left-0 z-40 h-screen w-72 flex flex-col bg-slate-950 border-r border-slate-800/80 transition-transform duration-300 ease-in-out md:translate-x-0 ${isOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
       >
         {/* Brand Header */}
         <div className="flex items-center gap-3.5 px-6 py-6 border-b border-slate-800/60">
@@ -98,10 +104,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onCloseMobile }) => {
                   to={item.to}
                   onClick={onCloseMobile}
                   className={({ isActive }) =>
-                    `flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium transition-all duration-200 group ${
-                      isActive
-                        ? 'bg-amber-500/10 text-amber-400 border border-amber-500/30 shadow-sm shadow-amber-500/10'
-                        : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900/80'
+                    `flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium transition-all duration-200 group ${isActive
+                      ? 'bg-amber-500/10 text-amber-400 border border-amber-500/30 shadow-sm shadow-amber-500/10'
+                      : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900/80'
                     }`
                   }
                 >

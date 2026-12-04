@@ -20,9 +20,7 @@ import {
   ChevronLeft,
   ChevronRight,
   FilterX,
-  Calendar,
-  Layers,
-  Sparkles
+  Calendar
 } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 import { getErrorMessage } from '../../services/api.client';

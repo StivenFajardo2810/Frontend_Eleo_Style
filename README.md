@@ -45,6 +45,7 @@ npm run dev
 - **Gestión de Pedidos:** Tabla paginada con filtros por estado, fechas, cliente y buscador en tiempo real.
 - **Expediente del Pedido:** Ficha técnica con cliente, desglose de medidas corporales (`cm`/`in`) y trazabilidad cronológica de estados.
 - **Asistente de Pedidos:** Formulario guiado por pasos para registrar cliente, tipo de prenda y medidas asociadas.
+- **Portal Público de Seguimiento (`/seguimiento`):** Ventana adicional para que los clientes consulten el estado de sus pedidos ingresando su número de celular, correo o código, con resumen de perfil, filtros por estado, línea de avance, medidas y trazabilidad.
 
 ---
 

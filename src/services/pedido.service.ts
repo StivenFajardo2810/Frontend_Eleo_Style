@@ -7,7 +7,8 @@ import {
   PedidoUpdateDTO,
   PedidoEstadoUpdateDTO,
   PedidoSearchParams,
-  MedidaPedidoDTO
+  MedidaPedidoDTO,
+  ConsultaClienteDTO
 } from '../models/pedido.model';
 
 export const pedidoService = {
@@ -48,5 +49,12 @@ export const pedidoService = {
 
   async deletePedido(id: number): Promise<void> {
     await apiClient.delete(`/api/pedidos/${id}`);
+  },
+
+  async consultarPedidosPublico(contacto: string): Promise<ConsultaClienteDTO> {
+    const response = await apiClient.get<ConsultaClienteDTO>('/api/pedidos/consulta-publica', {
+      params: { contacto }
+    });
+    return response.data;
   }
 };

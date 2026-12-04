@@ -21,8 +21,6 @@ import {
   Plus,
   Edit2,
   Trash2,
-  Tag,
-  AlertTriangle,
   FolderOpen
 } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
@@ -247,11 +245,10 @@ export const CatalogosView: React.FC = () => {
       <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-slate-900/80 border border-slate-800 max-w-md">
         <button
           onClick={() => setActiveTab('categorias')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold transition-all ${
-            activeTab === 'categorias'
+          className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold transition-all ${activeTab === 'categorias'
               ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30 shadow-sm'
               : 'text-slate-400 hover:text-slate-200'
-          }`}
+            }`}
         >
           <FolderOpen className="w-4 h-4" />
           <span>Categorías ({categorias.length})</span>
@@ -259,11 +256,10 @@ export const CatalogosView: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('tipos')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold transition-all ${
-            activeTab === 'tipos'
+          className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold transition-all ${activeTab === 'tipos'
               ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30 shadow-sm'
               : 'text-slate-400 hover:text-slate-200'
-          }`}
+            }`}
         >
           <Scissors className="w-4 h-4" />
           <span>Tipos de Prenda ({tipos.length})</span>

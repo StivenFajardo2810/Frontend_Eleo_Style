@@ -64,6 +64,47 @@ export interface PedidoEstadoUpdateDTO {
   notas?: string;
 }
 
+export interface PedidoSeguimientoDTO {
+  id: number;
+  codigo: string;
+  categoriaNombre?: string;
+  tipoProductoNombre?: string;
+  fechaInicio: string;
+  fechaEstimadaEntrega: string;
+  fechaEntregaReal?: string;
+  precio: number;
+  descripcion?: string;
+  estado: EstadoPedido;
+  estadoDescripcion?: string;
+  notas?: string;
+  diasRestantes?: number | null;
+  proximoATerminar: boolean;
+  vencido: boolean;
+  fechaCreacion?: string;
+  fechaActualizacion?: string;
+  medidas?: MedidaPedidoDTO[];
+  historialEstados?: HistorialEstadoDTO[];
+}
+
+export interface ConsultaClienteDTO {
+  cliente: {
+    id: number;
+    nombre: string;
+    telefono?: string;
+    email?: string;
+    direccion?: string;
+    observaciones?: string;
+    fechaCreacion?: string;
+    totalPedidos: number;
+  };
+  totalPedidos: number;
+  pendientes: number;
+  proximosATerminar: number;
+  listosParaEntregar: number;
+  entregados: number;
+  pedidos: PedidoSeguimientoDTO[];
+}
+
 export interface PedidoSearchParams {
   query?: string;
   estado?: EstadoPedido;

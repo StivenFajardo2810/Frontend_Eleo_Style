@@ -11,12 +11,15 @@ import { ClientesListView } from '../views/clientes/ClientesListView';
 import { CatalogosView } from '../views/catalogos/CatalogosView';
 import { UsuariosView } from '../views/usuarios/UsuariosView';
 import { NotFoundView } from '../views/error/NotFoundView';
+import { SeguimientoPedidosView } from '../views/tracking/SeguimientoPedidosView';
 
 export const AppRoutes: React.FC = () => {
   return (
     <Routes>
-      {/* Public Route */}
+      {/* Public Routes */}
       <Route path="/login" element={<LoginView />} />
+      <Route path="/seguimiento" element={<SeguimientoPedidosView />} />
+      <Route path="/consulta-pedidos" element={<SeguimientoPedidosView />} />
 
       {/* Protected Routes inside AppLayout */}
       <Route

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { Input } from '../../components/ui/Input';
@@ -112,19 +112,31 @@ export const LoginView: React.FC = () => {
           </div>
         </form>
 
-        {/* Demo helper pill */}
-        <div className="mt-8 pt-6 border-t border-slate-800 text-center">
-          <p className="text-[11px] text-slate-400 mb-2">Credenciales de prueba del sistema:</p>
-          <button
-            type="button"
-            onClick={setDemoCredentials}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-700/60 text-[11px] font-mono text-amber-300 transition-colors"
+        {/* Link al Portal de Clientes */}
+        <div className="mt-6 pt-5 border-t border-slate-800/80 text-center">
+          <p className="text-xs text-slate-400 mb-2">¿Eres cliente y quieres revisar tu confección?</p>
+          <Link
+            to="/seguimiento"
+            className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-500/30 text-xs font-semibold text-amber-300 hover:text-amber-200 transition-all shadow-sm"
           >
-            <KeyRound className="w-3.5 h-3.5" />
-            <span>admin@eleostyle.com / Admin123*</span>
-          </button>
+            <span>Consultar Estado de mi Pedido</span>
+            <Sparkles className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        {/* Demo helper pill */}
+          <div className="mt-4 pt-4 border-t border-slate-800/60 text-center">
+            <p className="text-[11px] text-slate-400 mb-2">Credenciales de prueba del sistema:</p>
+            <button
+              type="button"
+              onClick={setDemoCredentials}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-700/60 text-[11px] font-mono text-amber-300 transition-colors"
+            >
+              <KeyRound className="w-3.5 h-3.5" />
+              <span>admin@eleostyle.com / Admin123*</span>
+            </button>
+          </div>
         </div>
       </div>
-    </div>
-  );
+      );
 };

@@ -11,20 +11,16 @@ import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { ConfirmDialog } from '../../components/shared/ConfirmDialog';
 import { OrderStatusBadge } from '../../components/shared/OrderStatusBadge';
 import {
-  Users,
   Search,
   UserPlus,
   Phone,
   Mail,
-  MapPin,
-  Calendar,
   Edit2,
   Trash2,
   Eye,
   ChevronLeft,
   ChevronRight,
-  Scissors,
-  ArrowRight
+  Scissors
 } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 import { getErrorMessage, getFieldErrors } from '../../services/api.client';
@@ -76,7 +72,7 @@ export const ClientesListView: React.FC = () => {
       });
       console.log("respuesta cargando clientes");
       console.log(res);
-      setClientes(Array.isArray(res) ? res : res.content || []);
+      setClientes(Array.isArray(res) ? res : ((res as unknown as { content?: typeof res }).content || []));
       setTotalPages(1);
       setTotalElements(Array.isArray(res) ? res.length : 0);
     } catch (err) {
@@ -499,7 +495,7 @@ export const ClientesListView: React.FC = () => {
                       </div>
                       <div className="text-right">
                         <p className="text-sm font-bold text-emerald-400">{formatCurrency(p.precio)}</p>
-                        <p className="text-[10px] text-slate-500 mt-0.5">Entrega: {p.fechaEntregaEstimada}</p>
+                        <p className="text-[10px] text-slate-500 mt-0.5">Entrega: {p.fechaEstimadaEntrega}</p>
                       </div>
                     </div>
                   ))}

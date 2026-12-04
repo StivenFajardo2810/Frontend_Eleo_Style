@@ -20,8 +20,7 @@ import {
   Trash2,
   Save,
   Ruler,
-  Sparkles,
-  Info
+  Sparkles
 } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 import { getErrorMessage, getFieldErrors } from '../../services/api.client';

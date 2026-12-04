@@ -3,7 +3,6 @@ import { usuarioService } from '../../services/usuario.service';
 import {
   UsuarioDTO,
   UsuarioCreateDTO,
-  UsuarioUpdateDTO,
   PasswordUpdateDTO,
   RolUsuario
 } from '../../models/auth.model';
@@ -17,7 +16,6 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { ConfirmDialog } from '../../components/shared/ConfirmDialog';
 import {
-  ShieldAlert,
   UserPlus,
   KeyRound,
   ShieldCheck,
@@ -25,8 +23,7 @@ import {
   Power,
   Trash2,
   Edit2,
-  Mail,
-  Calendar
+  Mail
 } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 import { getErrorMessage, getFieldErrors } from '../../services/api.client';

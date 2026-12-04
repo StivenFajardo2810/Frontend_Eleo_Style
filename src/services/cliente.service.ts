@@ -1,5 +1,4 @@
 import { apiClient } from './api.client';
-import { PageResponse } from '../models/common.model';
 import { ClienteDTO, ClienteDetalleDTO, ClienteCreateDTO } from '../models/cliente.model';
 
 export const clienteService = {

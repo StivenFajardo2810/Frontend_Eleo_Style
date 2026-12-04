@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, Activity, ShieldCheck, User } from 'lucide-react';
+import { Menu, ShieldCheck, User } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { authService } from '../../services/auth.service';
 
@@ -61,8 +61,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar }) => {
             backendStatus === 'online'
               ? 'Backend conectado y operativo'
               : backendStatus === 'offline'
-              ? 'Backend desconectado o no disponible'
-              : 'Verificando estado del servidor'
+                ? 'Backend desconectado o no disponible'
+                : 'Verificando estado del servidor'
           }
           className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-medium"
         >
@@ -71,13 +71,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar }) => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             )}
             <span
-              className={`relative inline-flex rounded-full h-2 w-2 ${
-                backendStatus === 'online'
+              className={`relative inline-flex rounded-full h-2 w-2 ${backendStatus === 'online'
                   ? 'bg-emerald-500'
                   : backendStatus === 'offline'
-                  ? 'bg-rose-500'
-                  : 'bg-amber-500'
-              }`}
+                    ? 'bg-rose-500'
+                    : 'bg-amber-500'
+                }`}
             ></span>
           </span>
           <span className="text-[11px] text-slate-300">
